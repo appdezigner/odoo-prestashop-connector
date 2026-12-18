@@ -3,6 +3,18 @@
     "description": "Open source connector between PrestaShop 8/9 and Odoo 16 to 20. Nothing to install in Odoo.",
     "type": "project",
     "license": "MIT",
+    "homepage": "https://www.appdezigner.com/ecommerce-connector/odoo-connector",
+    "authors": [
+        {
+            "name": "AppDezigner",
+            "homepage": "https://www.appdezigner.com"
+        }
+    ],
+    "support": {
+        "docs": "https://appdezigner.github.io/odoo-prestashop-connector/",
+        "issues": "https://github.com/appdezigner/odoo-prestashop-connector/issues",
+        "source": "https://github.com/appdezigner/odoo-prestashop-connector"
+    },
     "require": {
         "php": ">=8.1",
         "appdezigner/odoo-client": "@dev",

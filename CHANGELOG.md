@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Package metadata: website, documentation and support links. No functional change.
+
 ## 1.0.0
 
 First version.
