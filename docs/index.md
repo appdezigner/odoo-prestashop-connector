@@ -13,4 +13,4 @@ A free, open source PrestaShop module that synchronises catalogue, stock, custom
 
 [Download the latest version](https://github.com/appdezigner/odoo-prestashop-connector/releases/latest)
 
-Need invoices, B2B pricelists, several warehouses or a specific workflow? [AppDezigner builds custom Odoo and PrestaShop integrations](https://appdezigner.com).
+Need invoices, B2B pricelists, several warehouses or a specific workflow? [AppDezigner builds custom Odoo and PrestaShop integrations](https://www.appdezigner.com/ecommerce-connector/odoo-connector).
