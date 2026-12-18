@@ -1,0 +1,63 @@
+odooconnector_configuration:
+  path: /odooconnector/configuration
+  methods: [GET, POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::configurationAction'
+    _legacy_controller: AdminOdooConnector
+    _legacy_link: AdminOdooConnector
+
+odooconnector_mappings:
+  path: /odooconnector/mappings
+  methods: [GET, POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::mappingsAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_activity:
+  path: /odooconnector/activity
+  methods: [GET]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::activityAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_logs:
+  path: /odooconnector/logs
+  methods: [GET]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::logsAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_test:
+  path: /odooconnector/test
+  methods: [POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::testAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_run:
+  path: /odooconnector/run
+  methods: [POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::runAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_relaunch:
+  path: /odooconnector/relaunch
+  methods: [POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::relaunchAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_token:
+  path: /odooconnector/token
+  methods: [POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::regenerateTokenAction'
+    _legacy_controller: AdminOdooConnector
+
+odooconnector_reset:
+  path: /odooconnector/reset
+  methods: [POST]
+  defaults:
+    _controller: 'OdooConnector\Controller\ConnectorController::resetAction'
+    _legacy_controller: AdminOdooConnector

@@ -1,0 +1,6 @@
+parameters:
+    level: 8
+    paths:
+        - packages/odoo-client/src
+        - packages/core/src
+    tmpDir: .cache/phpstan

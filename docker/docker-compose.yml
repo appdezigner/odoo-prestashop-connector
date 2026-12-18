@@ -1,0 +1,75 @@
+# PrestaShop + Odoo for development and end-to-end tests. Use docker/dev.sh rather than calling it directly.
+services:
+  odoo-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 3s
+      retries: 30
+
+  odoo:
+    image: odoo:${ODOO_VERSION:-19.0}
+    depends_on:
+      odoo-db: { condition: service_healthy }
+    environment:
+      HOST: odoo-db
+      USER: odoo
+      PASSWORD: odoo
+    command: ["odoo", "-d", "shop", "--db-filter=^shop$$", "--proxy-mode", "--max-cron-threads=0"]
+
+  # The connector only talks HTTPS, with certificate checks that cannot be disabled.
+  # Caddy gives Odoo a certificate signed by a local authority, trusted by the PrestaShop container.
+  odoo-tls:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    networks:
+      default:
+        aliases: [odoo.test]
+    ports:
+      - "${ODOO_PORT:-8443}:443"
+
+  shop-db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: prestashop
+      MARIADB_DATABASE: prestashop
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+
+  shop:
+    image: prestashop/prestashop:${PRESTASHOP_TAG:-9.2.2-8.3}
+    depends_on:
+      shop-db: { condition: service_healthy }
+      odoo-tls: { condition: service_started }
+    environment:
+      DB_SERVER: shop-db
+      DB_NAME: prestashop
+      DB_USER: root
+      DB_PASSWD: prestashop
+      PS_INSTALL_AUTO: "1"
+      PS_INSTALL_DB: "0"
+      PS_DOMAIN: "localhost:${SHOP_PORT:-8080}"
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-done
+      PS_LANGUAGE: en
+      PS_COUNTRY: FR
+      PS_DEV_MODE: "0"
+      ADMIN_MAIL: admin@example.com
+      ADMIN_PASSWD: "Connector-Dev-2026!"
+    ports:
+      - "${SHOP_PORT:-8080}:80"
+    volumes:
+      - caddy:/caddy:ro
+      - ./e2e:/e2e:ro
+      - ../build:/build:ro
+
+volumes:
+  caddy:

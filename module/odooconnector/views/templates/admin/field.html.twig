@@ -1,0 +1,31 @@
+{#**
+ * Odoo Connector for PrestaShop.
+ *
+ * @author    AppDezigner <https://appdezigner.com>
+ * @copyright AppDezigner
+ * @license   https://opensource.org/licenses/MIT MIT
+ *#}
+<div class="form-group row">
+  <label class="form-control-label col-sm-4" for="{{ field.vars.id }}">
+    {{- field.vars.translation_domain is same as(false) ? field.vars.label : field.vars.label|trans({}, 'Modules.Odooconnector.Admin') -}}
+  </label>
+  <div class="col-sm-6">
+    {{ form_errors(field) }}
+    {% if field.vars.expanded is defined and field.vars.expanded %}
+      {% for child in field %}
+        <div>
+          <input type="checkbox" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}"{{ child.vars.checked ? ' checked' }}>
+          <label for="{{ child.vars.id }}">{{ child.vars.label }}</label>
+        </div>
+        {% do child.setRendered() %}
+      {% endfor %}
+      {% do field.setRendered() %}
+    {% elseif 'checkbox' in field.vars.block_prefixes %}
+      <input type="checkbox" id="{{ field.vars.id }}" name="{{ field.vars.full_name }}" value="1"{{ field.vars.checked ? ' checked' }}>
+      {% do field.setRendered() %}
+    {% else %}
+      {{ form_widget(field, {attr: field.vars.attr|merge({class: 'form-control'})}) }}
+    {% endif %}
+    {% if help is defined and help %}<small class="form-text">{{ help }}</small>{% endif %}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+services:
+  _defaults:
+    public: true
+    autowire: true
+    autoconfigure: true
+
+  OdooConnector\ConnectorFactory: ~
+
+  OdooConnector\Controller\ConnectorController:
+    tags: ['controller.service_arguments']
+
+  OdooConnector\Command\SyncCommand:
+    tags: [{ name: 'console.command', command: 'odooconnector:sync' }]
+
+  OdooConnector\Command\TestCommand:
+    tags: [{ name: 'console.command', command: 'odooconnector:test' }]

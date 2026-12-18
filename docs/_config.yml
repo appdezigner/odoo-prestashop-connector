@@ -1,0 +1,6 @@
+title: Odoo PrestaShop Connector
+description: Free, open source module to synchronise PrestaShop 8 and 9 with Odoo 16 to 20.
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap

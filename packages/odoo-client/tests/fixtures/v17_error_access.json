@@ -1,0 +1,20 @@
+{
+    "status": 200,
+    "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+            "code": 200,
+            "message": "Odoo Server Error",
+            "data": {
+                "name": "odoo.exceptions.AccessError",
+                "debug": "(traceback removed)",
+                "message": "You are not allowed to access 'System Parameter' (ir.config_parameter) records.\n\nCette opération est autorisée pour les groupes suivants :\n\t- Administration/Settings\n\nContactez votre administrateur pour demander l'accès si nécessaire.",
+                "arguments": [
+                    "You are not allowed to access 'System Parameter' (ir.config_parameter) records.\n\nCette opération est autorisée pour les groupes suivants :\n\t- Administration/Settings\n\nContactez votre administrateur pour demander l'accès si nécessaire."
+                ],
+                "context": {}
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{shop_name}
+
+La commande {order_reference} n'a pas pu être transmise à Odoo :
+
+{error_text}
+
+Corrigez la cause, puis ouvrez Paramètres avancés > Odoo Connector > Activité et cliquez sur « Relancer ».

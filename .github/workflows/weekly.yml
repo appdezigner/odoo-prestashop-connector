@@ -1,0 +1,22 @@
+name: Weekly compatibility
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: PrestaShop ${{ matrix.prestashop }}, Odoo ${{ matrix.odoo }}
+    strategy:
+      fail-fast: false
+      matrix:
+        prestashop: ["8.2-8.1", "9.2.2-8.3"]
+        odoo: ["16.0", "18.0", "20.0"]
+    uses: ./.github/workflows/e2e.yml
+    with:
+      prestashop: ${{ matrix.prestashop }}
+      odoo: ${{ matrix.odoo }}

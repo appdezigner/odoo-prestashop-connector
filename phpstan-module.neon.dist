@@ -1,0 +1,14 @@
+# Module code, checked against real PrestaShop sources extracted to .cache/prestashop (see ci.yml).
+parameters:
+    level: 6
+    paths:
+        - module/odooconnector/src
+        - module/odooconnector/odooconnector.php
+        - module/odooconnector/controllers
+    tmpDir: .cache/phpstan-module
+    bootstrapFiles:
+        - module/odooconnector/vendor/autoload.php
+        - bin/phpstan-prestashop.php
+    scanDirectories:
+        - .cache/prestashop/classes
+        - .cache/prestashop/src/Core/Stock

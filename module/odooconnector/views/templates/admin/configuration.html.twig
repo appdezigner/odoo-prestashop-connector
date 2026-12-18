@@ -1,0 +1,84 @@
+{#**
+ * Odoo Connector for PrestaShop.
+ *
+ * @author    AppDezigner <https://appdezigner.com>
+ * @copyright AppDezigner
+ * @license   https://opensource.org/licenses/MIT MIT
+ *#}
+{% extends '@Modules/odooconnector/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/odooconnector/views/templates/admin/layout.html.twig' as ui %}
+{% trans_default_domain 'Modules.Odooconnector.Admin' %}
+
+{% block odoo_content %}
+  {% set field = '@Modules/odooconnector/views/templates/admin/field.html.twig' %}
+
+  {% if checks is not empty %}
+    <div class="card" id="odooconnector-checks">
+      <h3 class="card-header">{{ 'Connection test'|trans }}</h3>
+      <table class="table mb-0">
+        {% for check in checks %}
+          <tr>
+            <td><span class="badge badge-{{ check.level }}">{{ {success: 'OK', warning: '!', danger: 'X'}[check.level] }}</span></td>
+            <td>{{ check.label|trans }}</td>
+            <td>{{ check.detail }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
+
+  {{ form_start(connection) }}
+  <div class="card">
+    <h3 class="card-header">{{ 'Connection to Odoo'|trans }}</h3>
+    <div class="card-body">
+      {{ form_errors(connection) }}
+      {% include field with {field: connection.url, help: 'HTTPS only. Use the final address, without redirection.'|trans} %}
+      {% include field with {field: connection.database, help: 'On Odoo Online, the first part of the address: "mycompany" for mycompany.odoo.com.'|trans} %}
+      {% include field with {field: connection.login, help: 'A dedicated user with the Sales and Inventory rights only.'|trans} %}
+      {% include field with {field: connection.api_key, help: 'In Odoo: user preferences, Account Security, New API Key. Leave empty to keep the current one. Stored encrypted.'|trans} %}
+    </div>
+    <div class="card-footer text-right">
+      <button type="submit" class="btn btn-primary">{{ 'Save'|trans }}</button>
+    </div>
+  </div>
+  {{ form_end(connection) }}
+  <div class="mb-4">{{ ui.post('odooconnector_test', 'Test the connection'|trans, {}, 'btn-outline-primary') }}</div>
+
+  {{ form_start(options) }}
+  <div class="card">
+    <h3 class="card-header">{{ 'Synchronisation'|trans }}</h3>
+    <div class="card-body">
+      {{ form_errors(options) }}
+      {% for name in ['stock_field', 'confirm_orders', 'descriptions', 'new_active', 'debug'] %}
+        {% include field with {field: options[name], help: null} %}
+      {% endfor %}
+      <h4>{{ 'Frequency, in minutes'|trans }}</h4>
+      {% for name in ['orders', 'categories', 'products', 'stock', 'shipments'] %}
+        {% include field with {field: options['interval_' ~ name], help: name == 'orders' ? '0: at every cron run.'|trans : null} %}
+      {% endfor %}
+    </div>
+    <div class="card-footer text-right">
+      <button type="submit" class="btn btn-primary">{{ 'Save'|trans }}</button>
+    </div>
+  </div>
+  {{ form_end(options) }}
+
+  <div class="card">
+    <h3 class="card-header">{{ 'Scheduled task'|trans }}</h3>
+    <div class="card-body">
+      <p>{{ 'One entry is enough: each run only does what is due. The command line is recommended in production.'|trans }}</p>
+      <pre id="odooconnector-cron-command">{{ cronCommand }}</pre>
+      <p>{{ 'Without access to the command line, call this URL every 5 minutes. It contains a secret token.'|trans }}</p>
+      <pre id="odooconnector-cron-url">{{ cronUrl }}</pre>
+      {{ ui.post('odooconnector_token', 'Generate a new token'|trans) }}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-header">{{ 'Change of Odoo database'|trans }}</h3>
+    <div class="card-body">
+      <p>{{ 'Only after connecting the shop to a different database: products and categories are matched again, nothing is deleted in PrestaShop or Odoo.'|trans }}</p>
+      {{ ui.post('odooconnector_reset', 'Forget the links'|trans, {}, 'btn-outline-danger', 'Forget every link between PrestaShop and Odoo?'|trans) }}
+    </div>
+  </div>
+{% endblock %}

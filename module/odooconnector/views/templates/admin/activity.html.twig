@@ -1,0 +1,72 @@
+{#**
+ * Odoo Connector for PrestaShop.
+ *
+ * @author    AppDezigner <https://appdezigner.com>
+ * @copyright AppDezigner
+ * @license   https://opensource.org/licenses/MIT MIT
+ *#}
+{% extends '@Modules/odooconnector/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/odooconnector/views/templates/admin/layout.html.twig' as ui %}
+{% trans_default_domain 'Modules.Odooconnector.Admin' %}
+
+{% block odoo_content %}
+  {% set status_labels = {
+    pending: 'Pending'|trans, running: 'Running'|trans, done: 'Done'|trans, failed: 'Failed'|trans
+  } %}
+  {% set status_styles = {pending: 'info', running: 'warning', done: 'success', failed: 'danger'} %}
+
+  <div class="card">
+    <h3 class="card-header">{{ 'Synchronisations'|trans }}</h3>
+    <table class="table mb-0">
+      <thead><tr><th>{{ 'Flow'|trans }}</th><th>{{ 'Last complete run'|trans }}</th><th></th></tr></thead>
+      {% for channel in channels %}
+        <tr>
+          <td>{{ channel.label|trans }}</td>
+          <td>{{ channel.last_run ? channel.last_run|date('Y-m-d H:i') : 'Never'|trans }}</td>
+          <td class="text-right">{{ ui.post('odooconnector_run', 'Run now'|trans, {channel: channel.name}) }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    <div class="card-footer">
+      {{ 'Linked records:'|trans }}
+      {{ 'Products'|trans }} {{ links.product|default(0) }},
+      {{ 'Categories'|trans }} {{ links.category|default(0) }},
+      {{ 'Customers'|trans }} {{ links.customer|default(0) }},
+      {{ 'Orders'|trans }} {{ links.order|default(0) }}
+    </div>
+  </div>
+
+  <div class="card" id="odooconnector-jobs">
+    <h3 class="card-header d-flex justify-content-between">
+      {{ 'Orders to send'|trans }}
+      {% if counts.failed > 0 %}{{ ui.post('odooconnector_relaunch', 'Relaunch all failed jobs'|trans, {}, 'btn-primary') }}{% endif %}
+    </h3>
+    <div class="card-body">
+      <a href="{{ path('odooconnector_activity') }}">{{ 'All'|trans }}</a>
+      {% for name, label in status_labels %}
+        | <a href="{{ path('odooconnector_activity', {status: name}) }}">{{ label }} ({{ counts[name] }})</a>
+      {% endfor %}
+    </div>
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>{{ 'Order'|trans }}</th><th>{{ 'Status'|trans }}</th><th>{{ 'Attempts'|trans }}</th>
+          <th>{{ 'Next attempt'|trans }}</th><th>{{ 'Last error'|trans }}</th><th></th>
+        </tr>
+      </thead>
+      {% for job in jobs %}
+        <tr>
+          <td>{% if job.order_url %}<a href="{{ job.order_url }}">#{{ job.id_order }}</a>{% else %}{{ job.type }}{% endif %}</td>
+          <td><span class="badge badge-{{ status_styles[job.status] }}">{{ status_labels[job.status] }}</span></td>
+          <td>{{ job.attempts }}</td>
+          <td>{{ job.status == 'pending' ? (job.next_run_at ~ ' UTC')|date('Y-m-d H:i') }}</td>
+          <td>{{ job.last_error }}</td>
+          <td class="text-right">{% if job.status == 'failed' %}{{ ui.post('odooconnector_relaunch', 'Relaunch'|trans, {job: job.id_job}) }}{% endif %}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">{{ 'Nothing to show.'|trans }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ ui.pager('odooconnector_activity', status ? {status: status} : {}, pageNumber, hasNext) }}
+{% endblock %}

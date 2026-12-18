@@ -1,0 +1,39 @@
+{#**
+ * Odoo Connector for PrestaShop.
+ *
+ * @author    AppDezigner <https://appdezigner.com>
+ * @copyright AppDezigner
+ * @license   https://opensource.org/licenses/MIT MIT
+ *#}
+{% extends '@Modules/odooconnector/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/odooconnector/views/templates/admin/layout.html.twig' as ui %}
+{% trans_default_domain 'Modules.Odooconnector.Admin' %}
+
+{% block odoo_content %}
+  {% set styles = {error: 'danger', warning: 'warning', info: 'info', debug: 'secondary'} %}
+  <div class="card">
+    <h3 class="card-header">{{ 'Synchronisation log'|trans }}</h3>
+    <div class="card-body">
+      <a href="{{ path('odooconnector_logs') }}">{{ 'All'|trans }}</a>
+      {% for name in styles|keys %} | <a href="{{ path('odooconnector_logs', {level: name}) }}">{{ name }}</a>{% endfor %}
+      <small class="form-text">{{ 'Entries are deleted after 30 days. E-mails, addresses and keys are always masked.'|trans }}</small>
+    </div>
+    <table class="table mb-0">
+      <thead>
+        <tr><th>{{ 'Date'|trans }}</th><th>{{ 'Level'|trans }}</th><th>{{ 'Flow'|trans }}</th><th>{{ 'Message'|trans }}</th><th>{{ 'Details'|trans }}</th></tr>
+      </thead>
+      {% for log in logs %}
+        <tr>
+          <td class="text-nowrap">{{ (log.created_at ~ ' UTC')|date('Y-m-d H:i:s') }}</td>
+          <td><span class="badge badge-{{ styles[log.level]|default('secondary') }}">{{ log.level }}</span></td>
+          <td>{{ log.channel }}</td>
+          <td>{{ log.message }}</td>
+          <td><code>{{ log.context in ['[]', '{}'] ? '' : log.context }}</code></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">{{ 'Nothing to show.'|trans }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ ui.pager('odooconnector_logs', level ? {level: level} : {}, pageNumber, hasNext) }}
+{% endblock %}

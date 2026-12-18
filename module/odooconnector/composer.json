@@ -1,0 +1,38 @@
+{
+    "name": "appdezigner/odooconnector",
+    "description": "PrestaShop module: synchronises catalogue, stock, customers, orders and shipments with Odoo.",
+    "type": "prestashop-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "AppDezigner",
+            "homepage": "https://appdezigner.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "appdezigner/connector-core": "@dev",
+        "appdezigner/odoo-client": "@dev"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/*",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "OdooConnector\\": "src/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.1.0"
+        },
+        "prepend-autoloader": false,
+        "optimize-autoloader": true
+    }
+}

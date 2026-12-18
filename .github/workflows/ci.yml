@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.1", "8.2", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+
+  quality:
+    name: PHPStan and code style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer stan
+      - run: composer cs
+      - name: Analyse the module against the PrestaShop sources
+        run: |
+          composer install --working-dir=module/odooconnector --no-interaction --no-progress
+          docker create --name ps prestashop/prestashop:8.1.7-8.1-apache
+          mkdir -p .cache
+          docker cp ps:/tmp/data-ps/prestashop .cache/prestashop
+          vendor/bin/phpstan analyse --configuration=phpstan-module.neon.dist --memory-limit=2G
+
+  e2e:
+    name: PrestaShop ${{ matrix.prestashop }}, Odoo ${{ matrix.odoo }}
+    needs: [unit]
+    strategy:
+      fail-fast: false
+      matrix:
+        prestashop: ["8.1.7-8.1-apache", "9.2.2-8.3"]
+        odoo: ["17.0", "19.0"]
+    uses: ./.github/workflows/e2e.yml
+    with:
+      prestashop: ${{ matrix.prestashop }}
+      odoo: ${{ matrix.odoo }}

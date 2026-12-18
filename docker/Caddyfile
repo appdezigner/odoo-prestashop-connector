@@ -1,0 +1,8 @@
+{
+	local_certs
+	skip_install_trust
+}
+
+odoo.test, localhost {
+	reverse_proxy odoo:8069
+}

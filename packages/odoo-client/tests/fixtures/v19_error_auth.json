@@ -1,0 +1,13 @@
+{
+    "status": 401,
+    "body": {
+        "name": "werkzeug.exceptions.Unauthorized",
+        "message": "Invalid apikey",
+        "arguments": [
+            "Invalid apikey",
+            401
+        ],
+        "context": {},
+        "debug": "(traceback removed)"
+    }
+}

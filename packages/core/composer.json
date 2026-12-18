@@ -1,0 +1,19 @@
+{
+    "name": "appdezigner/connector-core",
+    "description": "Shop-agnostic Odoo synchronisation engine: mappers, incremental reads, job queue.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "appdezigner/odoo-client": "^1.0 || @dev",
+        "psr/log": "^1.1 || ^2.0 || ^3.0"
+    },
+    "autoload": {
+        "psr-4": { "AppDezigner\\ConnectorCore\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "AppDezigner\\ConnectorCore\\Tests\\": "tests/" }
+    }
+}

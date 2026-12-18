@@ -1,0 +1,32 @@
+name: End-to-end
+
+on:
+  workflow_call:
+    inputs:
+      prestashop:
+        required: true
+        type: string
+      odoo:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: zip
+          coverage: none
+      - run: php bin/build.php
+      - run: php bin/validate.php
+      - run: docker/e2e.sh
+        env:
+          PRESTASHOP_TAG: ${{ inputs.prestashop }}
+          ODOO_VERSION: ${{ inputs.odoo }}

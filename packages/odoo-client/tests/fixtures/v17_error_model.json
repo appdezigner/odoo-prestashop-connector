@@ -1,0 +1,20 @@
+{
+    "status": 200,
+    "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+            "code": 200,
+            "message": "Odoo Server Error",
+            "data": {
+                "name": "odoo.exceptions.UserError",
+                "debug": "(traceback removed)",
+                "message": "L'objet does.not.exist n'existe pas !",
+                "arguments": [
+                    "L'objet does.not.exist n'existe pas !"
+                ],
+                "context": {}
+            }
+        }
+    }
+}

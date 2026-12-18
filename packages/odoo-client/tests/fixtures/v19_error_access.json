@@ -1,0 +1,12 @@
+{
+    "status": 403,
+    "body": {
+        "name": "odoo.exceptions.AccessError",
+        "message": "Vous n'êtes pas autorisé à accéder aux enregistrements 'System Parameter' (ir.config_parameter).'\n\nCette opération est autorisée pour les groupes suivants :\n\t- Role / Administrator\n\nContactez votre administrateur pour demander l'accès si nécessaire.",
+        "arguments": [
+            "Vous n'êtes pas autorisé à accéder aux enregistrements 'System Parameter' (ir.config_parameter).'\n\nCette opération est autorisée pour les groupes suivants :\n\t- Role / Administrator\n\nContactez votre administrateur pour demander l'accès si nécessaire."
+        ],
+        "context": {},
+        "debug": "(traceback removed)"
+    }
+}

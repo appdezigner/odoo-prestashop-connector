@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: zip
+          coverage: none
+      - name: The tag must match the module version
+        run: grep -q "this->version = '${GITHUB_REF_NAME#v}'" module/odooconnector/odooconnector.php
+      - run: composer install --no-interaction --no-progress && composer test
+      - run: php bin/build.php && php bin/validate.php
+      - name: Attach the zip to the release
+        run: gh release create "$GITHUB_REF_NAME" build/odooconnector.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Packagist needs a repository whose root is the package: packages/odoo-client is mirrored there.
+  split:
+    runs-on: ubuntu-latest
+    if: vars.ODOO_CLIENT_REPOSITORY != ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push packages/odoo-client to its own repository
+        run: |
+          git subtree split --prefix=packages/odoo-client -b split
+          git push "https://x-access-token:${TOKEN}@github.com/${REPOSITORY}.git" split:main "split:refs/tags/${GITHUB_REF_NAME}"
+        env:
+          TOKEN: ${{ secrets.ODOO_CLIENT_TOKEN }}
+          REPOSITORY: ${{ vars.ODOO_CLIENT_REPOSITORY }}

@@ -1,0 +1,7 @@
+{shop_name}
+
+Order {order_reference} could not be sent to Odoo:
+
+{error_text}
+
+Fix the cause, then open Advanced Parameters > Odoo Connector > Activity and click "Relaunch".

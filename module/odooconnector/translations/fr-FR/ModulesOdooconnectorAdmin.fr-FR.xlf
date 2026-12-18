@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/odooconnector" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="1">
+        <source>0: at every cron run.</source>
+        <target>0 : à chaque passage du cron.</target>
+      </trans-unit>
+      <trans-unit id="2">
+        <source>A dedicated user with the Sales and Inventory rights only.</source>
+        <target>Un utilisateur dédié, avec seulement les droits Ventes et Inventaire.</target>
+      </trans-unit>
+      <trans-unit id="3">
+        <source>API key</source>
+        <target>Clé API</target>
+      </trans-unit>
+      <trans-unit id="4">
+        <source>Activity</source>
+        <target>Activité</target>
+      </trans-unit>
+      <trans-unit id="5">
+        <source>All</source>
+        <target>Tous</target>
+      </trans-unit>
+      <trans-unit id="6">
+        <source>An order or a product whose tax is not mapped is stopped with an error, never sent with a wrong VAT.</source>
+        <target>Une commande ou un produit dont la taxe n'a pas de correspondance est bloqué avec une erreur, jamais envoyé avec une TVA fausse.</target>
+      </trans-unit>
+      <trans-unit id="7">
+        <source>Attempts</source>
+        <target>Tentatives</target>
+      </trans-unit>
+      <trans-unit id="8">
+        <source>Authentication</source>
+        <target>Authentification</target>
+      </trans-unit>
+      <trans-unit id="9">
+        <source>Available: on hand minus reserved (free_qty)</source>
+        <target>Disponible : en stock moins réservé (free_qty)</target>
+      </trans-unit>
+      <trans-unit id="10">
+        <source>Carriers</source>
+        <target>Transporteurs</target>
+      </trans-unit>
+      <trans-unit id="11">
+        <source>Categories</source>
+        <target>Catégories</target>
+      </trans-unit>
+      <trans-unit id="12">
+        <source>Change of Odoo database</source>
+        <target>Changement de base Odoo</target>
+      </trans-unit>
+      <trans-unit id="13">
+        <source>Configuration</source>
+        <target>Configuration</target>
+      </trans-unit>
+      <trans-unit id="14">
+        <source>Confirmed sales orders</source>
+        <target>Bons de commande confirmés</target>
+      </trans-unit>
+      <trans-unit id="15">
+        <source>Connection test</source>
+        <target>Test de connexion</target>
+      </trans-unit>
+      <trans-unit id="16">
+        <source>Connection to Odoo</source>
+        <target>Connexion à Odoo</target>
+      </trans-unit>
+      <trans-unit id="17">
+        <source>Contacts</source>
+        <target>Contacts</target>
+      </trans-unit>
+      <trans-unit id="18">
+        <source>Customers</source>
+        <target>Clients</target>
+      </trans-unit>
+      <trans-unit id="19">
+        <source>Database</source>
+        <target>Base de données</target>
+      </trans-unit>
+      <trans-unit id="20">
+        <source>Date</source>
+        <target>Date</target>
+      </trans-unit>
+      <trans-unit id="21">
+        <source>Debug mode: log every call to Odoo</source>
+        <target>Mode debug : journaliser chaque appel à Odoo</target>
+      </trans-unit>
+      <trans-unit id="22">
+        <source>Deliveries</source>
+        <target>Livraisons</target>
+      </trans-unit>
+      <trans-unit id="23">
+        <source>Details</source>
+        <target>Détails</target>
+      </trans-unit>
+      <trans-unit id="24">
+        <source>Discounts and gift wrapping</source>
+        <target>Remises et emballage cadeau</target>
+      </trans-unit>
+      <trans-unit id="25">
+        <source>Done</source>
+        <target>Terminé</target>
+      </trans-unit>
+      <trans-unit id="26">
+        <source>Each carrier becomes a delivery product (a service) on the Odoo order.</source>
+        <target>Chaque transporteur devient un article de livraison (un service) sur la commande Odoo.</target>
+      </trans-unit>
+      <trans-unit id="27">
+        <source>Entries are deleted after 30 days. E-mails, addresses and keys are always masked.</source>
+        <target>Les entrées sont supprimées après 30 jours. E-mails, adresses et clés sont toujours masqués.</target>
+      </trans-unit>
+      <trans-unit id="28">
+        <source>Exports and exempt customers. Empty: the line is sent without any tax.</source>
+        <target>Exportations et clients exonérés. Vide : la ligne est envoyée sans taxe.</target>
+      </trans-unit>
+      <trans-unit id="29">
+        <source>Failed</source>
+        <target>En échec</target>
+      </trans-unit>
+      <trans-unit id="30">
+        <source>Flow</source>
+        <target>Flux</target>
+      </trans-unit>
+      <trans-unit id="31">
+        <source>Forget every link between PrestaShop and Odoo?</source>
+        <target>Oublier tous les liens entre PrestaShop et Odoo ?</target>
+      </trans-unit>
+      <trans-unit id="32">
+        <source>Forget the links</source>
+        <target>Oublier les liens</target>
+      </trans-unit>
+      <trans-unit id="33">
+        <source>Frequency, in minutes</source>
+        <target>Fréquence, en minutes</target>
+      </trans-unit>
+      <trans-unit id="34">
+        <source>Generate a new token</source>
+        <target>Générer un nouveau jeton</target>
+      </trans-unit>
+      <trans-unit id="35">
+        <source>HTTPS only. Use the final address, without redirection.</source>
+        <target>HTTPS uniquement. Indiquez l'adresse finale, sans redirection.</target>
+      </trans-unit>
+      <trans-unit id="36">
+        <source>In Odoo: user preferences, Account Security, New API Key. Leave empty to keep the current one. Stored encrypted.</source>
+        <target>Dans Odoo : préférences de l'utilisateur, Sécurité du compte, Nouvelle clé API. Laissez vide pour garder la clé actuelle. Stockée chiffrée.</target>
+      </trans-unit>
+      <trans-unit id="37">
+        <source>Jobs put back in the queue: %count%. They will run at the next cron.</source>
+        <target>Envois remis en file : %count%. Ils partiront au prochain cron.</target>
+      </trans-unit>
+      <trans-unit id="38">
+        <source>Last complete run</source>
+        <target>Dernier passage complet</target>
+      </trans-unit>
+      <trans-unit id="39">
+        <source>Last error</source>
+        <target>Dernière erreur</target>
+      </trans-unit>
+      <trans-unit id="40">
+        <source>Level</source>
+        <target>Niveau</target>
+      </trans-unit>
+      <trans-unit id="41">
+        <source>Linked records:</source>
+        <target>Enregistrements liés :</target>
+      </trans-unit>
+      <trans-unit id="42">
+        <source>Links forgotten. The next synchronisation matches records again.</source>
+        <target>Liens oubliés. La prochaine synchronisation rapprochera de nouveau les enregistrements.</target>
+      </trans-unit>
+      <trans-unit id="43">
+        <source>Log</source>
+        <target>Journal</target>
+      </trans-unit>
+      <trans-unit id="44">
+        <source>Login of the integration user</source>
+        <target>Identifiant de l'utilisateur d'intégration</target>
+      </trans-unit>
+      <trans-unit id="45">
+        <source>Mappings</source>
+        <target>Correspondances</target>
+      </trans-unit>
+      <trans-unit id="46">
+        <source>Message</source>
+        <target>Message</target>
+      </trans-unit>
+      <trans-unit id="47">
+        <source>Never</source>
+        <target>Jamais</target>
+      </trans-unit>
+      <trans-unit id="48">
+        <source>New cron URL generated: update your scheduled task.</source>
+        <target>Nouvelle URL de cron générée : mettez à jour votre tâche planifiée.</target>
+      </trans-unit>
+      <trans-unit id="49">
+        <source>Newer</source>
+        <target>Plus récents</target>
+      </trans-unit>
+      <trans-unit id="50">
+        <source>Next attempt</source>
+        <target>Prochaine tentative</target>
+      </trans-unit>
+      <trans-unit id="51">
+        <source>Nothing to show.</source>
+        <target>Rien à afficher.</target>
+      </trans-unit>
+      <trans-unit id="52">
+        <source>Odoo Connector</source>
+        <target>Odoo Connector</target>
+      </trans-unit>
+      <trans-unit id="53">
+        <source>Odoo URL</source>
+        <target>URL d'Odoo</target>
+      </trans-unit>
+      <trans-unit id="54">
+        <source>Odoo product for discounts</source>
+        <target>Article Odoo pour les remises</target>
+      </trans-unit>
+      <trans-unit id="55">
+        <source>Odoo product for gift wrapping (optional)</source>
+        <target>Article Odoo pour l'emballage cadeau (facultatif)</target>
+      </trans-unit>
+      <trans-unit id="56">
+        <source>Odoo tax for lines without tax (optional)</source>
+        <target>Taxe Odoo des lignes sans taxe (facultatif)</target>
+      </trans-unit>
+      <trans-unit id="57">
+        <source>Older</source>
+        <target>Plus anciens</target>
+      </trans-unit>
+      <trans-unit id="58">
+        <source>On Odoo Online, the first part of the address: "mycompany" for mycompany.odoo.com.</source>
+        <target>Sur Odoo Online, la première partie de l'adresse : « masociete » pour masociete.odoo.com.</target>
+      </trans-unit>
+      <trans-unit id="59">
+        <source>On hand (qty_available)</source>
+        <target>En stock (qty_available)</target>
+      </trans-unit>
+      <trans-unit id="60">
+        <source>One entry is enough: each run only does what is due. The command line is recommended in production.</source>
+        <target>Une seule entrée suffit : chaque passage ne fait que ce qui est dû. La ligne de commande est recommandée en production.</target>
+      </trans-unit>
+      <trans-unit id="61">
+        <source>Only after connecting the shop to a different database: products and categories are matched again, nothing is deleted in PrestaShop or Odoo.</source>
+        <target>Uniquement après avoir relié la boutique à une autre base : produits et catégories sont rapprochés de nouveau, rien n'est supprimé dans PrestaShop ni dans Odoo.</target>
+      </trans-unit>
+      <trans-unit id="62">
+        <source>Optional. When one tax rule applies several rates (foreign countries, OSS), map each rate here: it takes precedence over the tax rule.</source>
+        <target>Facultatif. Quand une règle de taxe applique plusieurs taux (pays étrangers, OSS), associez chaque taux ici : il est prioritaire sur la règle de taxe.</target>
+      </trans-unit>
+      <trans-unit id="63">
+        <source>Order</source>
+        <target>Commande</target>
+      </trans-unit>
+      <trans-unit id="64">
+        <source>Order statuses</source>
+        <target>Statuts de commande</target>
+      </trans-unit>
+      <trans-unit id="65">
+        <source>Orders</source>
+        <target>Commandes</target>
+      </trans-unit>
+      <trans-unit id="66">
+        <source>Orders arrive in Odoo as</source>
+        <target>Les commandes arrivent dans Odoo en</target>
+      </trans-unit>
+      <trans-unit id="67">
+        <source>Orders to send</source>
+        <target>Commandes à envoyer</target>
+      </trans-unit>
+      <trans-unit id="68">
+        <source>Pending</source>
+        <target>En attente</target>
+      </trans-unit>
+      <trans-unit id="69">
+        <source>Price precision</source>
+        <target>Précision des prix</target>
+      </trans-unit>
+      <trans-unit id="70">
+        <source>Product categories</source>
+        <target>Catégories de produits</target>
+      </trans-unit>
+      <trans-unit id="71">
+        <source>Products</source>
+        <target>Produits</target>
+      </trans-unit>
+      <trans-unit id="72">
+        <source>Publish new products immediately</source>
+        <target>Publier immédiatement les nouveaux produits</target>
+      </trans-unit>
+      <trans-unit id="73">
+        <source>Quotations</source>
+        <target>Devis</target>
+      </trans-unit>
+      <trans-unit id="74">
+        <source>Relaunch</source>
+        <target>Relancer</target>
+      </trans-unit>
+      <trans-unit id="75">
+        <source>Relaunch all failed jobs</source>
+        <target>Relancer tous les échecs</target>
+      </trans-unit>
+      <trans-unit id="76">
+        <source>Run now</source>
+        <target>Lancer maintenant</target>
+      </trans-unit>
+      <trans-unit id="77">
+        <source>Running</source>
+        <target>En cours</target>
+      </trans-unit>
+      <trans-unit id="78">
+        <source>Sales orders</source>
+        <target>Bons de commande</target>
+      </trans-unit>
+      <trans-unit id="79">
+        <source>Save</source>
+        <target>Enregistrer</target>
+      </trans-unit>
+      <trans-unit id="80">
+        <source>Scheduled task</source>
+        <target>Tâche planifiée</target>
+      </trans-unit>
+      <trans-unit id="81">
+        <source>Server</source>
+        <target>Serveur</target>
+      </trans-unit>
+      <trans-unit id="82">
+        <source>Settings saved.</source>
+        <target>Réglages enregistrés.</target>
+      </trans-unit>
+      <trans-unit id="83">
+        <source>Shipments</source>
+        <target>Expéditions</target>
+      </trans-unit>
+      <trans-unit id="84">
+        <source>Show the taxes</source>
+        <target>Afficher les taxes</target>
+      </trans-unit>
+      <trans-unit id="85">
+        <source>Specific rates</source>
+        <target>Taux spécifiques</target>
+      </trans-unit>
+      <trans-unit id="86">
+        <source>Status</source>
+        <target>Statut</target>
+      </trans-unit>
+      <trans-unit id="87">
+        <source>Status to set when Odoo validates the delivery</source>
+        <target>Statut à appliquer quand Odoo valide la livraison</target>
+      </trans-unit>
+      <trans-unit id="88">
+        <source>Statuses that send the order to Odoo</source>
+        <target>Statuts qui envoient la commande à Odoo</target>
+      </trans-unit>
+      <trans-unit id="89">
+        <source>Stock</source>
+        <target>Stock</target>
+      </trans-unit>
+      <trans-unit id="90">
+        <source>Stock to publish</source>
+        <target>Stock à publier</target>
+      </trans-unit>
+      <trans-unit id="91">
+        <source>Synchronisation</source>
+        <target>Synchronisation</target>
+      </trans-unit>
+      <trans-unit id="92">
+        <source>Synchronisation log</source>
+        <target>Journal des synchronisations</target>
+      </trans-unit>
+      <trans-unit id="93">
+        <source>Synchronisations</source>
+        <target>Synchronisations</target>
+      </trans-unit>
+      <trans-unit id="94">
+        <source>Synchronises catalogue, stock, customers, orders and shipments with Odoo 16 to 20. Nothing to install in Odoo.</source>
+        <target>Synchronise catalogue, stock, clients, commandes et expéditions avec Odoo 16 à 20. Rien à installer côté Odoo.</target>
+      </trans-unit>
+      <trans-unit id="95">
+        <source>Tax rules</source>
+        <target>Règles de taxe</target>
+      </trans-unit>
+      <trans-unit id="96">
+        <source>Taxes</source>
+        <target>Taxes</target>
+      </trans-unit>
+      <trans-unit id="97">
+        <source>Test the connection</source>
+        <target>Tester la connexion</target>
+      </trans-unit>
+      <trans-unit id="98">
+        <source>The Odoo database changed: use "Forget the links" below unless it is a renamed copy of the same database.</source>
+        <target>La base Odoo a changé : utilisez « Oublier les liens » ci-dessous, sauf s'il s'agit de la même base renommée.</target>
+      </trans-unit>
+      <trans-unit id="99">
+        <source>The links between PrestaShop and Odoo records and the job queue will be deleted. Continue?</source>
+        <target>Les liens entre PrestaShop et Odoo ainsi que la file d'attente seront supprimés. Continuer ?</target>
+      </trans-unit>
+      <trans-unit id="100">
+        <source>The lists of taxes and products cannot be read from Odoo. Check the connection first.</source>
+        <target>Les listes de taxes et d'articles ne peuvent pas être lues dans Odoo. Vérifiez d'abord la connexion.</target>
+      </trans-unit>
+      <trans-unit id="101">
+        <source>Tracking number</source>
+        <target>Numéro de suivi</target>
+      </trans-unit>
+      <trans-unit id="102">
+        <source>Update product descriptions from Odoo (an empty description in Odoo never erases yours)</source>
+        <target>Mettre à jour les descriptions depuis Odoo (une description vide dans Odoo n'efface jamais la vôtre)</target>
+      </trans-unit>
+      <trans-unit id="103">
+        <source>Vouchers become negative lines on this product.</source>
+        <target>Les bons de réduction deviennent des lignes négatives sur cet article.</target>
+      </trans-unit>
+      <trans-unit id="104">
+        <source>Without access to the command line, call this URL every 5 minutes. It contains a secret token.</source>
+        <target>Sans accès à la ligne de commande, appelez cette URL toutes les 5 minutes. Elle contient un jeton secret.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnDeprecation="true"
+         cacheDirectory=".cache/phpunit">
+    <testsuites>
+        <testsuite name="odoo-client">
+            <directory>packages/odoo-client/tests</directory>
+        </testsuite>
+        <testsuite name="core">
+            <directory>packages/core/tests</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>packages/odoo-client/src</directory>
+            <directory>packages/core/src</directory>
+        </include>
+    </source>
+</phpunit>

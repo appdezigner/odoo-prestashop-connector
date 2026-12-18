@@ -1,0 +1,39 @@
+{#**
+ * Odoo Connector for PrestaShop.
+ *
+ * @author    AppDezigner <https://appdezigner.com>
+ * @copyright AppDezigner
+ * @license   https://opensource.org/licenses/MIT MIT
+ *#}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% macro post(route, label, fields, style, confirm) %}
+  <form method="post" action="{{ path(route) }}" class="d-inline"{% if confirm %} onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ confirm }}"{% endif %}>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('odooconnector') }}">
+    {% for name, value in fields %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <button type="submit" class="btn btn-sm {{ style|default('btn-outline-secondary') }}">{{ label }}</button>
+  </form>
+{% endmacro %}
+
+{% macro pager(route, query, number, hasNext) %}
+  <div class="d-flex justify-content-between mt-2">
+    <span>{% if number > 1 %}<a href="{{ path(route, query|merge({page: number - 1})) }}">&larr; {{ 'Newer'|trans({}, 'Modules.Odooconnector.Admin') }}</a>{% endif %}</span>
+    <span>{% if hasNext %}<a href="{{ path(route, query|merge({page: number + 1})) }}">{{ 'Older'|trans({}, 'Modules.Odooconnector.Admin') }} &rarr;</a>{% endif %}</span>
+  </div>
+{% endmacro %}
+
+{% block content %}
+  <ul class="nav nav-tabs mb-3" id="odooconnector-tabs">
+    {% for name, label in {
+      configuration: 'Configuration'|trans({}, 'Modules.Odooconnector.Admin'),
+      mappings: 'Mappings'|trans({}, 'Modules.Odooconnector.Admin'),
+      activity: 'Activity'|trans({}, 'Modules.Odooconnector.Admin'),
+      logs: 'Log'|trans({}, 'Modules.Odooconnector.Admin'),
+    } %}
+      <li class="nav-item">
+        <a class="nav-link{{ currentTab == name ? ' active' }}" href="{{ path('odooconnector_' ~ name) }}">{{ label }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% block odoo_content %}{% endblock %}
+{% endblock %}

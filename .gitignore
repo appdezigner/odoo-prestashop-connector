@@ -1,0 +1,8 @@
+/vendor/
+/composer.lock
+/.cache/
+/build/
+/module/odooconnector/vendor/
+/module/odooconnector/composer.lock
+/docker/.runtime/
+/claude/

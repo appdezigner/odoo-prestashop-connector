@@ -1,0 +1,13 @@
+{
+    "status": 404,
+    "body": {
+        "name": "werkzeug.exceptions.NotFound",
+        "message": "the model 'does.not.exist' does not exist",
+        "arguments": [
+            "the model 'does.not.exist' does not exist",
+            404
+        ],
+        "context": {},
+        "debug": "(traceback removed)"
+    }
+}

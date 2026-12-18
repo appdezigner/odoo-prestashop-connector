@@ -1,0 +1,20 @@
+{
+    "status": 200,
+    "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+            "code": 200,
+            "message": "Odoo Server Error",
+            "data": {
+                "name": "odoo.exceptions.ValidationError",
+                "debug": "(traceback removed)",
+                "message": "The operation cannot be completed: Contacts require a name",
+                "arguments": [
+                    "The operation cannot be completed: Contacts require a name"
+                ],
+                "context": {}
+            }
+        }
+    }
+}
